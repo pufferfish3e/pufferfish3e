@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg?v=2" width="100%" alt="Kendrick, applied AI and analytics, Singapore Polytechnic"/>
 
-[**pufferfish.vercel.app**](https://pufferfish.vercel.app)
+[**pufferfishe.dev**](https://pufferfishe.dev)
 
 <a href="https://www.linkedin.com/in/kendrickslamat"><img src="assets/icons/linkedin.svg" width="44" alt="LinkedIn"/></a>&nbsp;
 <a href="https://t.me/mambuwu"><img src="assets/icons/telegram.svg" width="44" alt="Telegram"/></a>&nbsp;
@@ -19,15 +19,22 @@
 ```yaml
 name: Kendrick
 school: Singapore Polytechnic, Applied AI & Analytics
-building: [ML experiments, full-stack apps, tools that feel like toys]
-open_to: [internships, collaborations]
+focus: [deep learning, reinforcement learning, generative models]
+also_builds: [full-stack apps, tools that feel like toys]
+open_to: [ML engineering internships (2027), collaborations]
 ```
 
-I build because I love the process. Sometimes that's a supervised
-learning pipeline, sometimes a WebGL ocean, sometimes a CLI tool
+I build because I love the process. Lately that's RL agents and
+generative models, sometimes a WebGL ocean, sometimes a CLI tool
 I'll forget I made in a week. Off-keyboard: minecraft, badminton, sleep.
 
 <br clear="right"/>
+
+## Highlights
+
+- **Percepta:** 11-class CNN for wearable-camera hazard detection, 1st place (Beginner) at BuildingBloCS 2025
+- **Fallback:** co-founder & CTO; mmWave fall detection, Best in Theme + Crowd Favourite at strAIght Up!
+- **Reinforcement learning:** 3rd place in an RL competitive programming contest (Pong PvP)
 
 <div align="center"><img src="assets/divider.svg" width="92%" alt=""/></div>
 
@@ -35,7 +42,7 @@ I'll forget I made in a week. Off-keyboard: minecraft, badminton, sleep.
 
 <div align="center">
 
-<img src="https://go-skill-icons.vercel.app/api/icons?i=python,typescript,react,nextjs,tailwindcss,threejs,sklearn,pandas,jupyter,git&theme=dark" alt="Python, TypeScript, React, Next.js, Tailwind, Three.js, scikit-learn, pandas, Jupyter, Git"/>
+<img src="https://go-skill-icons.vercel.app/api/icons?i=python,pytorch,tensorflow,sklearn,pandas,jupyter,docker,aws,typescript,react,nextjs,git&theme=dark" alt="Python, PyTorch, TensorFlow, scikit-learn, pandas, Jupyter, Docker, AWS, TypeScript, React, Next.js, Git"/>
 
 </div>
 
@@ -43,11 +50,11 @@ I'll forget I made in a week. Off-keyboard: minecraft, badminton, sleep.
 
 <div align="center">
 
-<a href="https://github.com/pufferfish3e/supervised-learning"><img src="assets/projects/supervised-learning.svg?v=4" width="49%" alt="supervised-learning"/></a>
-<a href="https://github.com/pufferfish3e/unsupervised-learning"><img src="assets/projects/unsupervised-learning.svg?v=4" width="49%" alt="unsupervised-learning"/></a>
+<a href="https://github.com/pufferfish3e/st1504-ca2"><img src="assets/projects/st1504-ca2.svg?v=5" width="49%" alt="st1504-ca2: conditional VAE vs DCGAN on CIFAR-10, plus DQN variants for pendulum control"/></a>
+<a href="https://github.com/pufferfish3e/airhockey-rl"><img src="assets/projects/airhockey-rl.svg?v=5" width="49%" alt="airhockey-rl: PPO air hockey agents in a custom Gymnasium environment"/></a>
 
-<a href="https://github.com/pufferfish3e/data-cleaning-workflow"><img src="assets/projects/data-cleaning-workflow.svg?v=4" width="49%" alt="data-cleaning-workflow"/></a>
-<a href="https://github.com/pufferfish3e/b25_hackathon"><img src="assets/projects/b25_hackathon.svg?v=4" width="49%" alt="b25_hackathon"/></a>
+<a href="https://github.com/pufferfish3e/b25_hackathon"><img src="assets/projects/b25_hackathon.svg?v=5" width="49%" alt="b25_hackathon: Percepta, an 11-class CNN for wearable-camera hazard detection"/></a>
+<a href="https://github.com/pufferfish3e/supervised-learning"><img src="assets/projects/supervised-learning.svg?v=5" width="49%" alt="supervised-learning: a scikit-learn workflow for training and evaluating ML models"/></a>
 
 </div>
 
@@ -76,7 +83,7 @@ I'll forget I made in a week. Off-keyboard: minecraft, badminton, sleep.
 
 ## Let's Talk!
 
-Open to internships, collaborations and good conversations.
+Open to 2027 ML engineering internships, collaborations and good conversations.
 
 [**Say hi on LinkedIn**](https://www.linkedin.com/in/kendrickslamat)
 
