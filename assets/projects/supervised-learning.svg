@@ -37,14 +37,14 @@
   <rect x="4.5" y="4.5" width="711" height="391" rx="39.5" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
   <path d="M64 4.5 H 580" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1" stroke-linecap="round"/>
   <text x="64" y="106" font-size="40" font-weight="700" fill="#f5f5f7" letter-spacing="0.2">supervised-learning</text>
-  <text x="64" y="150" font-size="17.5" fill="#a1a1a6">Supervised learning workflow with scikit-learn:</text>
-  <text x="64" y="176" font-size="17.5" fill="#a1a1a6">training and evaluating ML models.</text>
+  <text x="64" y="150" font-size="17.5" fill="#a1a1a6">Catches 95% of faulty factory machines on</text>
+  <text x="64" y="176" font-size="17.5" fill="#a1a1a6">unseen data, plus a house-price model.</text>
   <rect x="64" y="210" width="132" height="34" rx="17" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
   <text x="130" y="232" font-size="14" fill="#d1d1d6" text-anchor="middle">scikit-learn</text>
-  <rect x="208.39999999999998" y="210" width="83" height="34" rx="17" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
-  <text x="250" y="232" font-size="14" fill="#d1d1d6" text-anchor="middle">pandas</text>
-  <rect x="303.59999999999997" y="210" width="91" height="34" rx="17" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
-  <text x="349" y="232" font-size="14" fill="#d1d1d6" text-anchor="middle">Jupyter</text>
+  <rect x="208.39999999999998" y="210" width="100" height="34" rx="17" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="258" y="232" font-size="14" fill="#d1d1d6" text-anchor="middle">SMOTE-NC</text>
+  <rect x="320.0" y="210" width="83" height="34" rx="17" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="362" y="232" font-size="14" fill="#d1d1d6" text-anchor="middle">pandas</text>
   <path d="M64 302 H 656" stroke="#ffffff" stroke-opacity="0.1"/>
   <text x="64" y="344" font-size="14" fill="#8e8e93">pufferfish3e/supervised-learning</text>
   <rect x="516" y="320" width="140" height="38" rx="19" fill="url(#btn)" stroke="#ff4b4b" stroke-opacity="0.45"/>

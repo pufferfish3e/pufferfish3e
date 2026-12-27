@@ -23,8 +23,8 @@ PROJECTS = [
      "PPO air hockey agents in a custom Gymnasium env,", "with a reproducible 300-game benchmark."),
     ("b25_hackathon", ["Python", "CNN", "Next.js"],
      "Percepta: 11-class CNN for wearable-camera", "hazard detection. 1st place, BuildingBloCS."),
-    ("supervised-learning", ["scikit-learn", "pandas", "Jupyter"],
-     "Supervised learning workflow with scikit-learn:", "training and evaluating ML models."),
+    ("supervised-learning", ["scikit-learn", "SMOTE-NC", "pandas"],
+     "Catches 95% of faulty factory machines on", "unseen data, plus a house-price model."),
 ]
 
 GEO = [
