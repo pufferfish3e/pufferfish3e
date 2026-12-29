@@ -1,14 +1,7 @@
-name: Generate snake animation
+name: Legacy snake animation (manual)
 
 on:
-  schedule: # every 12 hours
-    - cron: "0 */12 * * *"
-
   workflow_dispatch:
-
-  push:
-    branches:
-    - main
 
 jobs:
   generate:
