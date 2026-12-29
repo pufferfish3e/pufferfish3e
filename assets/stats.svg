@@ -40,7 +40,7 @@
   <g font-size="15">
     <text x="64" y="196" font-size="44" font-weight="700" fill="#f5f5f7">493</text>
     <text x="64" y="224" fill="#a1a1a6">commits</text>
-    <text x="234" y="196" font-size="44" font-weight="700" fill="#f5f5f7">83</text>
+    <text x="234" y="196" font-size="44" font-weight="700" fill="#f5f5f7">84</text>
     <text x="234" y="224" fill="#a1a1a6">pull requests</text>
     <text x="404" y="196" font-size="44" font-weight="700" fill="#f5f5f7">25</text>
     <text x="404" y="224" fill="#a1a1a6">repositories</text>
