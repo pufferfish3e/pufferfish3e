@@ -2,7 +2,7 @@
 
 ### About
 
-<picture><source type="image/webp" srcset="assets/profile-v2/about-animated.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile-v2/about-animated-dark.gif"><img align="right" src="assets/profile-v2/about-animated-light.gif" width="35%" alt="Animated illustration of a developer building at a laptop, with a radar enclosure, prototype camera glasses and a badminton shuttlecock."></picture>
+<picture><source type="image/webp" srcset="assets/profile-v2/about-visible.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile-v2/about-visible-dark.gif"><img align="right" src="assets/profile-v2/about-visible-light.gif" width="35%" alt="Animated illustration of a developer building at a laptop, with a radar enclosure, prototype camera glasses and a badminton shuttlecock."></picture>
 
 I'm an Applied AI & Analytics student at Singapore Polytechnic.
 
@@ -28,6 +28,6 @@ Off the keyboard: Minecraft, badminton and sleep.
 
 ### Activity
 
-<a href="https://github.com/pufferfish3e#year-list-container"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile-v2/activity-dark.gif"><img src="assets/profile-v2/activity-light.gif" width="846" alt="Animated Fugu swims across the rolling-year GitHub contribution calendar. Refreshed daily."></picture></a>
+<a href="https://github.com/pufferfish3e#year-list-container"><picture><source media="(prefers-color-scheme: dark)" type="image/webp" srcset="assets/profile-v2/activity-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile-v2/activity-dark.gif"><source type="image/webp" srcset="assets/profile-v2/activity-light.webp"><img src="assets/profile-v2/activity-light.gif" width="846" alt="Animated Fugu swims across the rolling-year GitHub contribution calendar. Refreshed daily."></picture></a>
 
 [LinkedIn](https://www.linkedin.com/in/kendrickslamat) &nbsp;&nbsp; [Email](mailto:hello@pufferfishe.dev)

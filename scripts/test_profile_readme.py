@@ -21,9 +21,16 @@ class ReadmeAssetsTest(unittest.TestCase):
                 with Image.open(path) as im:
                     im.verify()
 
+    def test_activity_timing(self):
+        from profile_activity import validate_animation
+        for theme in ("light", "dark"):
+            for ext in ("webp", "gif"):
+                with self.subTest(theme=theme, ext=ext):
+                    validate_animation(ASSETS / f"activity-{theme}.{ext}")
+
     def test_native_animation_timing(self):
         names = (
-            "intro-light.webp", "intro-dark.webp", "about-animated.webp"
+            "intro-light.webp", "intro-dark.webp", "about-visible.webp"
         )
         for name in names:
             with self.subTest(asset=name), Image.open(ASSETS / name) as im:
@@ -34,7 +41,7 @@ class ReadmeAssetsTest(unittest.TestCase):
                     durations.append(im.info["duration"])
                 self.assertEqual(im.info.get("loop"), 0)
                 self.assertAlmostEqual(im.n_frames * 1000 / sum(durations), 60, delta=0.25)
-        for name in ("intro-light.gif", "intro-dark.gif", "hockey-light.gif", "hockey-dark.gif", "about-animated-light.gif", "about-animated-dark.gif", "activity-light.gif", "activity-dark.gif"):
+        for name in ("intro-light.gif", "intro-dark.gif", "hockey-light.gif", "hockey-dark.gif", "about-visible-light.gif", "about-visible-dark.gif", "activity-light.gif", "activity-dark.gif"):
             with self.subTest(asset=name), Image.open(ASSETS / name) as im:
                 self.assertGreater(im.n_frames, 1)
                 self.assertEqual(im.info.get("loop"), 0)

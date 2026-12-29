@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a rolling-year GitHub contribution calendar as themed Fugu GIFs.
+"""Render a rolling-year GitHub contribution calendar as themed Fugu WebPs with GIF fallbacks.
 
 Fresh data comes directly from GitHub GraphQL. The verified historical fixture
 contains levels and a total, not invented individual counts, and is only used
@@ -8,6 +8,7 @@ for offline CI and the initial PR preview.
 from __future__ import annotations
 
 import argparse
+import hashlib
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
@@ -24,6 +25,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 W, H = 846, 180
+FPS, SWIM_MS, HOLD_MS = 60, 12000, 2000
+SWIM_FRAMES = FPS * SWIM_MS // 1000
+GIF_FRAMES = 50 * SWIM_MS // 1000
 LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
 QUERY = """
 query Calendar($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -267,12 +271,12 @@ def render(calendar: Calendar, output: Path, mascot_path: Path, dark: bool):
         x = 43 + index * (792 / columns) + 5.8
         path.append((x, y))
         last_y = y
-    path.append((832.0, last_y))
+    path.append((829.0, last_y))
 
     atlas = Image.open(mascot_path).convert("RGBA")
     if atlas.width % atlas.height or atlas.width < atlas.height:
         raise ValueError("Invalid Fugu sprite atlas")
-    sprites = [atlas.crop((i * atlas.height, 0, (i + 1) * atlas.height, atlas.height)).resize((34, 34), Image.Resampling.LANCZOS) for i in range(atlas.width // atlas.height)]
+    sprites = [atlas.crop((i * atlas.height, 0, (i + 1) * atlas.height, atlas.height)).resize((68, 68), Image.Resampling.LANCZOS) for i in range(atlas.width // atlas.height)]
 
     def coord(t):
         x = path[0][0] + max(0, min(1, t)) * (path[-1][0] - path[0][0])
@@ -282,29 +286,66 @@ def render(calendar: Calendar, output: Path, mascot_path: Path, dark: bool):
         ease = (1 - math.cos(math.pi * k)) / 2
         return x, a[1] + (b[1] - a[1]) * ease + 1.5 * math.sin(t * math.pi * 18)
 
+    if len(sprites) != 180:
+        raise ValueError("Expected the complete 180-frame Blender swim atlas")
+
     frames = []
-    for index in range(120):
-        t = index / 119
+    for index in range(SWIM_FRAMES):
+        t = index / (SWIM_FRAMES - 1)
         im = canvas.copy()
         x, y = coord(t)
-        layer = Image.new("RGBA", im.size)
+        trails = [(j, *coord(t-delay)) for j, delay in enumerate((.014,.026,.04)) if t > delay]
+        left = max(0, math.floor(min([x]+[b[1] for b in trails])-22))
+        top = max(0, math.floor(min([y]+[b[2] for b in trails])-24))
+        right = min(W, math.ceil(x+22))
+        bottom = min(H, math.ceil(max([y]+[b[2] for b in trails])+24))
+        layer = Image.new('RGBA', ((right-left)*2,(bottom-top)*2))
         bubble = ImageDraw.Draw(layer)
-        for j, delay in enumerate((0.014, 0.026, 0.04)):
-            if t <= delay:
-                continue
-            bx, by = coord(t - delay)
-            r = 2.7 - j * .5
-            bubble.ellipse(rectangle(bx - r, by - r - 6, r * 2, r * 2), fill=(255, 190, 106, 130 - j * 30) if dark else (232, 171, 76, 130 - j * 30))
-        bubble.ellipse(rectangle(x - 11, y - 9, 22, 20), fill=(244, 177, 74, 55))
-        im.alpha_composite(layer.filter(ImageFilter.GaussianBlur(.6)))
-        sprite = sprites[index % len(sprites)]
-        im.alpha_composite(sprite, (round(x - sprite.width / 2), round(y - sprite.height / 2)))
-        frames.append(im.convert("RGB").quantize(colors=128, dither=Image.Dither.NONE))
-    # Give visitors time to inspect the unobstructed, unaltered heatmap.
-    frames.append(canvas.convert("RGB").quantize(colors=128, dither=Image.Dither.NONE))
-    dest = output / f"activity-{theme}.gif"
-    frames[0].save(dest, save_all=True, append_images=frames[1:], duration=[100] * 120 + [2000], loop=0, disposal=1, optimize=True)
-    return dest
+        def box(bx,by,bw,bh):
+            return tuple(round(v*2) for v in (bx-left,by-top,bx+bw-left,by+bh-top))
+        for j,bx,by in trails:
+            r=2.7-j*.5
+            bubble.ellipse(box(bx-r,by-r-6,r*2,r*2), fill=(255,190,106,130-j*30) if dark else (232,171,76,130-j*30))
+        bubble.ellipse(box(x-11,y-9,22,20),fill=(244,177,74,55))
+        layer=layer.filter(ImageFilter.GaussianBlur(1.2))
+        sprite=sprites[index % len(sprites)]
+        layer.alpha_composite(sprite,(round((x-left)*2-sprite.width/2),round((y-top)*2-sprite.height/2)))
+        im.alpha_composite(layer.resize((right-left,bottom-top), Image.Resampling.LANCZOS),(left,top))
+        frames.append(im.convert('RGB'))
+    clear=canvas.convert('RGB')
+    # Round timestamps, not individual durations: 16/17ms sums to exactly 12s.
+    durations=[round((i+1)*1000/FPS)-round(i*1000/FPS) for i in range(SWIM_FRAMES)]
+    webp=output/f'activity-{theme}.webp'
+    frames[0].save(webp,save_all=True,append_images=frames[1:]+[clear],duration=durations+[HOLD_MS],loop=0,lossless=True,quality=80,method=2)
+    sample=Image.new('RGB',(W,H*4))
+    for j,k in enumerate((0,SWIM_FRAMES//4,SWIM_FRAMES//2,3*SWIM_FRAMES//4)):
+        sample.paste(frames[k],(0,H*j))
+    palette=sample.quantize(colors=256)
+    gif_frames=[frames[round(i*FPS/50)].quantize(palette=palette,dither=Image.Dither.NONE) for i in range(GIF_FRAMES)]
+    gif_frames.append(clear.quantize(palette=palette,dither=Image.Dither.NONE))
+    gif=output/f'activity-{theme}.gif'
+    gif_frames[0].save(gif,save_all=True,append_images=gif_frames[1:],duration=[20]*GIF_FRAMES+[HOLD_MS],loop=0,disposal=1,optimize=True)
+    return [webp,gif]
+
+
+def validate_animation(dest: Path):
+    webp=dest.suffix=='.webp'
+    motion_count=SWIM_FRAMES if webp else GIF_FRAMES
+    with Image.open(dest) as im:
+        if im.size!=(W,H) or im.n_frames!=motion_count+1 or im.info.get('loop')!=0:
+            raise ValueError(f'Invalid animation geometry or frame count: {dest.name}')
+        durations=[]; hashes=set()
+        for i in range(im.n_frames):
+            im.seek(i); im.load(); durations.append(im.info['duration'])
+            if i<motion_count and webp:
+                hashes.add(hashlib.sha256(im.tobytes()).digest())
+        if sum(durations[:-1])!=SWIM_MS or durations[-1]!=HOLD_MS:
+            raise ValueError(f'Invalid animation timing: {dest.name}')
+        if webp and (set(durations[:-1])!={16,17} or len(hashes)!=motion_count):
+            raise ValueError(f'Not {FPS} distinct frames/second: {dest.name}')
+        if not webp and set(durations[:-1])!={20}:
+            raise ValueError(f'Invalid GIF fallback timing: {dest.name}')
+        print(f'{dest.name}: {motion_count} motion frames / {sum(durations[:-1])}ms, {durations[-1]}ms hold; {dest.stat().st_size:,} bytes')
 
 
 def main():
@@ -330,15 +371,13 @@ def main():
                 calendar = fetch_public_calendar(args.login)
         else:
             calendar = fetch_public_calendar(args.login)
-    # Build and validate BOTH files before replacing either previous asset.
+    # Build and validate all four files before replacing previous assets.
     args.output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.output) as staged:
         staged = Path(staged)
-        outputs = [render(calendar, staged, args.mascot, dark) for dark in (False, True)]
+        outputs = [dest for dark in (False,True) for dest in render(calendar,staged,args.mascot,dark)]
         for dest in outputs:
-            with Image.open(dest) as im:
-                if im.size != (W, H) or im.n_frames != 121 or im.info.get("loop") != 0:
-                    raise ValueError(f"Invalid animation: {dest.name}")
+            validate_animation(dest)
         for dest in outputs:
             dest.replace(args.output / dest.name)
     print(f"Rendered {len(calendar.levels)} verified days, {calendar.total:,} contributions; {calendar.start} to {calendar.end}")
