@@ -1,87 +1,33 @@
-<div align="center">
+<a href="https://www.pufferfishe.dev/"><picture><source media="(prefers-color-scheme: dark)" type="image/webp" srcset="assets/profile-v2/intro-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile-v2/intro-dark.gif"><source type="image/webp" srcset="assets/profile-v2/intro-light.webp"><img src="assets/profile-v2/intro-light.gif" width="846" alt="Kendrick Slamat, AI engineer and interface designer."></picture></a>
 
-<img src="assets/banner.svg?v=2" width="100%" alt="Kendrick, applied AI and analytics, Singapore Polytechnic"/>
+### About
 
-[**pufferfish.vercel.app**](https://pufferfish.vercel.app)
+<picture><source type="image/webp" srcset="assets/profile-v2/about-visible.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile-v2/about-visible-dark.gif"><img align="right" src="assets/profile-v2/about-visible-light.gif" width="35%" alt="Animated illustration of a developer building at a laptop, with a radar enclosure, prototype camera glasses and a badminton shuttlecock."></picture>
 
-<a href="https://www.linkedin.com/in/kendrickslamat"><img src="assets/icons/linkedin.svg" width="44" alt="LinkedIn"/></a>&nbsp;
-<a href="https://t.me/mambuwu"><img src="assets/icons/telegram.svg" width="44" alt="Telegram"/></a>&nbsp;
-<a href="https://instagram.com/mambuwu"><img src="assets/icons/instagram.svg" width="44" alt="Instagram"/></a>
+I'm an Applied AI & Analytics student at Singapore Polytechnic.
 
-</div>
+I build because I love the process. Sometimes that's training agents; sometimes it's making a WebGL ocean or building tools that feel like toys.
 
-<div align="center"><img src="assets/divider.svg" width="92%" alt=""/></div>
+Off the keyboard: Minecraft, badminton and sleep.
 
-## About
+[Portfolio](https://www.pufferfishe.dev/)
 
-<img align="right" src="assets/data-analysis.gif" width="300" alt="animated illustration of a person working through analytics dashboards"/>
+<br clear="all" />
 
-```yaml
-name: Kendrick
-school: Singapore Polytechnic, Applied AI & Analytics
-building: [ML experiments, full-stack apps, tools that feel like toys]
-open_to: [internships, collaborations]
-```
+### Selected work
 
-I build because I love the process. Sometimes that's a supervised
-learning pipeline, sometimes a WebGL ocean, sometimes a CLI tool
-I'll forget I made in a week. Off-keyboard: minecraft, badminton, sleep.
+<p align="center"><a href="https://www.pufferfishe.dev/projects/fallback"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile-v2/fallback-dark.png"><img src="assets/profile-v2/fallback-light.png" width="414" alt="FallBack. Co-founder & CTO. Camera-free radar fall detection. Original landing page concept."></picture></a>&nbsp;&nbsp;<a href="https://www.pufferfishe.dev/projects/builderlab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile-v2/builder-dark.png"><img src="assets/profile-v2/builder-light.png" width="414" alt="BuilderLab. Frontend developer. Chat workspace for 3D model creation. Actual Figma prototype."></picture></a></p>
 
-<br clear="right"/>
+<p align="center"><a href="https://www.pufferfishe.dev/projects/percepta"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile-v2/percepta-dark.png"><img src="assets/profile-v2/percepta-light.png" width="414" alt="Percepta. AI & software development. Spoken hazard alerts for people with low vision. Concept render of the team’s camera mount on glasses."></picture></a>&nbsp;&nbsp;<a href="https://www.pufferfishe.dev/projects/spai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile-v2/spai-dark.png"><img src="assets/profile-v2/spai-light.png" width="414" alt="SPAI. Designer & developer. Public website for SP’s AI chapter. Original website design."></picture></a></p>
 
-<div align="center"><img src="assets/divider.svg" width="92%" alt=""/></div>
+<p align="center"><a href="https://github.com/pufferfish3e/airhockey-rl"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile-v2/hockey-dark.gif"><img src="assets/profile-v2/hockey-light.gif" width="414" alt="Air Hockey RL. Reinforcement learning. PPO agent for simulated air hockey. Actual trained policy replay."></picture></a>&nbsp;&nbsp;<a href="https://www.pufferfishe.dev/projects/remember"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile-v2/remember-dark.png"><img src="assets/profile-v2/remember-light.png" width="414" alt="Remember. Hackathon prototype. Preview dormant GitHub projects in a browser. Original prototype visual."></picture></a></p>
 
-## Tech Stack
+### Stack
 
-<div align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile-v2/stack-dark.png"><img src="assets/profile-v2/stack-light.png" width="846" alt="Figma, React, Next.js, TypeScript, Python, PyTorch, Supabase."></picture>
 
-<img src="https://go-skill-icons.vercel.app/api/icons?i=python,typescript,react,nextjs,tailwindcss,threejs,sklearn,pandas,jupyter,git&theme=dark" alt="Python, TypeScript, React, Next.js, Tailwind, Three.js, scikit-learn, pandas, Jupyter, Git"/>
+### Activity
 
-</div>
+<a href="https://github.com/pufferfish3e#year-list-container"><picture><source media="(prefers-color-scheme: dark)" type="image/webp" srcset="assets/profile-v2/activity-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile-v2/activity-dark.gif"><source type="image/webp" srcset="assets/profile-v2/activity-light.webp"><img src="assets/profile-v2/activity-light.gif" width="846" alt="Animated Fugu swims across the rolling-year GitHub contribution calendar. Refreshed daily."></picture></a>
 
-## Projects
-
-<div align="center">
-
-<a href="https://github.com/pufferfish3e/supervised-learning"><img src="assets/projects/supervised-learning.svg?v=4" width="49%" alt="supervised-learning"/></a>
-<a href="https://github.com/pufferfish3e/unsupervised-learning"><img src="assets/projects/unsupervised-learning.svg?v=4" width="49%" alt="unsupervised-learning"/></a>
-
-<a href="https://github.com/pufferfish3e/data-cleaning-workflow"><img src="assets/projects/data-cleaning-workflow.svg?v=4" width="49%" alt="data-cleaning-workflow"/></a>
-<a href="https://github.com/pufferfish3e/b25_hackathon"><img src="assets/projects/b25_hackathon.svg?v=4" width="49%" alt="b25_hackathon"/></a>
-
-</div>
-
-<div align="center"><img src="assets/divider.svg" width="92%" alt=""/></div>
-
-## GitHub Stats
-
-<div align="center">
-
-<a href="https://github.com/pufferfish3e"><img src="assets/stats.svg?v=2" width="49%" alt="github activity: 557 commits, 89 pull requests, 18 repositories, 8 followers"/></a>
-<a href="https://github.com/pufferfish3e?tab=repositories"><img src="assets/langs.svg?v=2" width="49%" alt="most used languages: TypeScript 36%, Python 29%, Jupyter Notebook 21%, HTML 7%, CSS 7%"/></a>
-
-<br/><br/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pufferfish3e/pufferfish3e/output/snake-dark.svg"/>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/pufferfish3e/pufferfish3e/output/snake.svg"/>
-  <img alt="snake eating my contribution graph" src="https://raw.githubusercontent.com/pufferfish3e/pufferfish3e/output/snake.svg" width="100%"/>
-</picture>
-
-</div>
-
-<div align="center"><img src="assets/divider.svg" width="92%" alt=""/></div>
-
-<div align="center">
-
-## Let's Talk!
-
-Open to internships, collaborations and good conversations.
-
-[**Say hi on LinkedIn**](https://www.linkedin.com/in/kendrickslamat)
-
-<br/>
-
-<img src="assets/ocean.svg?v=2" width="100%" alt="an animated ocean tank with swaying seaweed, bubbles, a shoal of fish, a peeking creeper, and a pufferfish that puffs up"/>
-
-</div>
+[LinkedIn](https://www.linkedin.com/in/kendrickslamat) &nbsp;&nbsp; [Email](mailto:hello@pufferfishe.dev)
