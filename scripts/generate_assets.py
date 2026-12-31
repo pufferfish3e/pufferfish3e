@@ -17,14 +17,14 @@ LANG_COLORS = {
 }
 
 PROJECTS = [
-    ("supervised-learning", ["scikit-learn", "pandas", "Jupyter"],
-     "Supervised learning workflow with scikit-learn:", "training and evaluating ML models."),
-    ("unsupervised-learning", ["scikit-learn", "Clustering"],
-     "Unsupervised learning for my AI & Machine", "Learning CA2 project."),
-    ("data-cleaning-workflow", ["pandas", "matplotlib", "Jupyter"],
-     "Data cleaning, preprocessing and visualization", "workflow for Programming for Data Analytics."),
-    ("b25_hackathon", ["Python", "Jupyter"],
-     "Team hackathon build: rapid data exploration", "and modelling against the clock."),
+    ("st1504-ca2", ["PyTorch", "CVAE", "DCGAN", "DQN"],
+     "Conditional VAE vs DCGAN on CIFAR-10, plus", "DQN variants for pendulum control."),
+    ("airhockey-rl", ["PPO", "Stable-Baselines3", "Gymnasium"],
+     "PPO air hockey agents in a custom Gymnasium env,", "with a reproducible 300-game benchmark."),
+    ("b25_hackathon", ["Python", "CNN", "Next.js"],
+     "Percepta: 11-class CNN for wearable-camera", "hazard detection. 1st place, BuildingBloCS."),
+    ("supervised-learning", ["scikit-learn", "SMOTE-NC", "pandas"],
+     "Catches 95% of faulty factory machines on", "unseen data, plus a house-price model."),
 ]
 
 GEO = [
